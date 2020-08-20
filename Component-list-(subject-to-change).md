@@ -1,0 +1,71 @@
+- Layout
+  - Navbar
+  - Search: would this be some sort of site-wide text search (locations + reports + more?)? Or just another way to search locations in particular?
+  - Footer
+- Home
+  - Search: can probably use a single search component and use props to configure the style and handler)
+  - OverviewMap?: There seems to be some debate on whether a map will work here, what functionality it should expose, and how one would move from this map to the more detailed LocationMap screen.
+  - FeatureSpotlights: cards for Locations, Data Resources, Reports. Not sure these are static or if this needs to be configurable somehow
+  - Mission
+- ReportsHome
+  - Search: again, could probably use a single search component and use props to configure the style and handler)
+  - ReportTabs: if we use material-ui, could probably just embed a Tabs component. Or if they want a menu sidebar instead, material-ui Drawer.
+  - CorporateOfficeReportHome
+    - CorporateOfficeList
+    - Map?: not sure what this map would actually do…filter reports by region?
+    - CorporateOfficeReports
+      - CorporateOfficeReportCategoryTabs: again, could use material-ui Tabs component
+      - CorporateOfficeReportList
+    - DistrictReports: the outer set of collapsible containers
+      - DistrictReportList: list of reports for a single district
+    - ProjectReports: will need info on this
+    - WatershedReports: will need info on this
+- LocationMapHome
+  - Search: I assume this would search for locations only. Maybe this could be omitted if we had a filter on the location tree instead?
+  - LocationTree: could possibly look at using material-ui Tree component for this. Also worth considering lazy-load of tree nodes, to avoid having to load the entire location tree up front?
+  - LocationTreeFilter?: would it make sense to allow filtering the tree? If so, we may have to think about how that would work if we also try to lazy-load the tree. Would need a way to load matches and parent nodes to be able to show the hierarchy nesting.
+  - LocationTypeFilter: I assume this would limit what is shown on the map as well as what is shown in the tree?
+  - LocationMap: not sure which map server they use yet
+  - LocationMapPopover?: not sure if this is really a separate component we need to create, or if the map simply triggers a callback to provide data, but the map itself actually creates the popover
+  - LocationMapDetail: need to confirm the need for this, if we're also going to have a LocationDetail view that shows the same info.
+    - LocationMapDetailHeader
+    - LocationMapDetailStreamControls: if location is a stream, would have next station, previous station, etc.
+    - LocationMapDetailSections: outer list of collapsible sections. Not sure if the children can be re-used elsewhere, or if these will only contain more concise summary data.
+    - LocationDamProfile: still some debate on whether this will be current graphic, or some simplified detail list
+    - LocationMetadata
+    - LocationData
+    - LocationTimeSeries
+    - LocationSedimentation
+    - LocationDocuments
+- LocationDetailHome: This is a "full screen" view of the location deatil (without map and tree), so may be able to re-use some/all of the LocationMapDetail children here as well.
+  - LocationDetailHeader
+  - LocationDetailSidebar: I believe they said they want a vertical sidebar menu instead of the horizontal tabs. If so, we may be able to use material-ui Drawer component
+  - LocationStreamControls: if location is a stream, would have next station, previous station, etc.
+  - LocationDamProfile: still some debate on whether this will be current graphic, or some simplified detail list
+  - LocationMetadata
+  - LocationData: this is a data table. Could use material-ui Table component.
+  - LocationTimeSeries
+    - TimeSeriesChart
+  - LocationSedimentation
+    - VolumeAllocationChart
+    - SurveyCapacityChart
+  - LocationDocuments
+  - LocationLakeSummary: if location is a lake, I assume
+  - LocationAnnualVariability
+  - (I assume there will be other sections that show depending on the type of location)
+- DataResourcesHome
+  - DataResourcesSidebar: assuming they go with vertical sidebar instead of horizontal tabs
+  - WaterQualityData
+    - WaterQualityDataSearch
+    - WaterQualityDataTable: again, could wrap material-ui Table. Since I believe most data pages will have a results table, we could look into creating one generic table that can be configured from outside. It probably depends on how much special handling the columns in the different tables need.
+  - WaterQualityStudies
+    - WaterQualityStudiesSearch: Assuming this section has search fields
+    - WaterQualityDataTable: If this is needed, and only if we can't re-use a more generic data table component
+  - StreamData
+    - StreamDataSearch: Assuming this section has search fields
+    - StreamDataTable: If this is needed, and only if we can't re-use a more generic data table component
+  - DataMining: not quite sure what this would be yet
+  - DataResourceAPIs: not sure what this would be yet, or how it differs from REST API list
+  - ProjectWebServices: note sure what this would be yet, or how it differs from REST API list
+  - RESTServices: overview of REST services with a link to detailed API docs? Or just a link straight to the API docs?
+  - RSSResources: A list of RSS feeds, I assume.
