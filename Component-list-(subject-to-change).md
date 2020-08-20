@@ -16,10 +16,10 @@
     - CorporateOfficeReports
       - CorporateOfficeReportCategoryTabs: again, could use material-ui Tabs component
       - CorporateOfficeReportList
-    - DistrictReports: the outer set of collapsible containers
-      - DistrictReportList: list of reports for a single district
-    - ProjectReports: will need info on this
-    - WatershedReports: will need info on this
+  - DistrictReports: the outer set of collapsible containers
+    - DistrictReportList: list of reports for a single district
+  - ProjectReports: will need info on this
+  - WatershedReports: will need info on this
 - LocationMapHome
   - Search: I assume this would search for locations only. Maybe this could be omitted if we had a filter on the location tree instead?
   - LocationTree: could possibly look at using material-ui Tree component for this. Also worth considering lazy-load of tree nodes, to avoid having to load the entire location tree up front?
